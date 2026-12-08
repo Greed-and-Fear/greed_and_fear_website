@@ -20,6 +20,7 @@ import abbIndia from '../images/positional/abbindia.jpg'
 import hul from '../images/positional/hul.jpg'
 import tataCom from '../images/positional/tatacom.jpg'
 import normalLogo from '../images/logo/normalLogo.png'
+import BirthdayPage from './BirthdayPage'
 
 const TELEGRAM_URL = 'https://t.me/menezes725'
 const TELEGRAM_GROUP_URL = 'https://t.me/+RqumyUtpnyZiY2Jl'
@@ -45,6 +46,10 @@ function App() {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('theme', theme)
   }, [theme])
+
+  if (location.pathname === '/birthday' || location.pathname === '/birthday/') {
+    return <BirthdayPage />
+  }
 
   if (['/login', '/dashboard', '/sentiment', '/pre-market', '/premarket', '/stocks', '/market-data', '/favorites', '/mwpl-saturation', '/global-indices', '/chart-library', '/charts'].some((path) => location.pathname.startsWith(path))) {
     return <MemberPortal theme={theme} onThemeChange={setTheme} />
